@@ -60,24 +60,28 @@ Mail is the fallback for every form until the endpoint below exists.
 
 ### Downloadable documents (Google Drive)
 
-Two documents sit behind an email gate. The gate asks for an address, records it (see the endpoint), then opens the Drive file in a new tab.
+Twenty-four downloads sit behind an email gate (all but the first two since 2026-12-04). The gate asks for an address, records it (see the endpoint), then opens the Drive file in a new tab.
 
 | Document | Gate on | Drive file |
 |---|---|---|
 | Client Guide v3.1 | `/assurance/` and the spec pages (`/spec/language/`, `/spec/castle/`, `/spec/chart/`); `/partners/` links to it | `drive.google.com/file/d/1mx6oX7Lo3VeZioQYLM4xjCpt2YPisr3N/view` |
 | Vendor Pack | `/work/capabilities/`; `/partners/` links to it | `drive.google.com/file/d/1KNZwMBygGsvwYLWJFuJ9-iCleKt1nUfH/view` |
+| The chart (Scan2Plan BIM Modeling Standards 2026, v.4) | `/spec/chart/` | `drive.google.com/file/d/1SDTMTF7jSEdgVmykdg2w6owD38vusAZi/view` |
+| The Castle · Revit (three `.RVT`) | `/spec/castle/` | `drive.google.com/drive/folders/1vN5fwD83R57YEyo70y-rLGjFqMgN9gg3` |
+| The Castle · AutoCAD (three `.DWG`) | `/spec/castle/` | `drive.google.com/drive/folders/1ul_hDFib8FuAZa_XTdkcQLvUpzk24gPJ` |
+| The Castle · PDF (three sheet sets) | `/spec/castle/` | `drive.google.com/drive/folders/1BnMJ5if4qZvBaGmlhKmaVXux2SoeMIA6` |
+| Samples: 18 files (the Castle and Farm Estate, LoD 200, 300, 350, in Revit, AutoCAD and PDF) | `/work/samples/` | one Drive file each; the list is `_SAMPLES` in `gate_patch.py` |
 
-Both files must stay shared as "anyone with the link" on the owner's Drive, or the gate opens a sign-in page.
+Every file and folder must stay shared as "anyone with the link" on the owner's Drive, or the gate opens a sign-in page.
 
-A third gate has no file yet: "Scan2Plan BIM Standards" (the button "Download Scan2Plan BIM Standards (PDF)" under the three cards on `/assurance/`). It takes the address and says "Not on the site yet. Tell us where to send it." When the owner supplies the PDF, add its link to `window.GATE_URL` under that name.
+One more gate has no file yet: "Scan2Plan BIM Standards" (the button "Download Scan2Plan BIM Standards (PDF)" under the three cards on `/assurance/`). It takes the address and says "Not on the site yet. Tell us where to send it." When the owner supplies the PDF, add its link to `window.GATE_URL` under that name.
 
 ### Downloads waiting on files
 
 Nothing on the site offers a file that does not exist. These are hidden until the owner supplies them; each returns by deleting one line in the owner's build:
 
 - the RFP clauses as Word files (18) and the insert pack, on `/spec/language/` (COPY on each clause copies its text today);
-- the BIM Standards Chart as a PDF or spreadsheet, on `/spec/chart/`;
-- the Castle sample files (Revit `.RVT`, AutoCAD `.DWG`, the PDF sheet set) and the nine CAD sheet pictures, on `/spec/castle/`.
+- the RFP items above are the only ones left.
 
 The Sample Vault request on `/work/samples/` takes what the visitor is looking for plus an email, and until the endpoint exists opens a mail to `building@scan2plan.io` with both filled in.
 

@@ -901,7 +901,7 @@ footer.fk{position:relative} footer.fk>.p-scotch{position:absolute;left:var(--ml
   /* r84c · out of the PDF's design: the discipline marks; numbers and level labels in blue; the first tick blue and a higher level's tick in pencil, with the key; a rule
      between elements, none between an element's lines, the element's name bold; the scale of seven levels with its houses and the chart drawn (page 14) */
   #s-stdhub .bub{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;border:1px solid currentColor;border-radius:50%;font:700 9px/1 "Roboto Mono",monospace;letter-spacing:0;vertical-align:middle}
-  #s-stdhub .spec-panel .clause__k .mono,#s-stdhub .spec-panel .trow__k .mono,#s-stdhub .spec-panel .cv figcaption{color:var(--blue)}
+  #s-stdhub .spec-panel .clause__k .mono:first-child,#s-stdhub .spec-panel .trow__k .mono,#s-stdhub .spec-panel .cv figcaption{color:var(--blue)}   /* :first-child: the clause's number, not the level line under its title (r84d) */
   #s-stdhub table.chart td.t1,#s-stdhub .ckey .t1{color:var(--blue)} #s-stdhub table.chart td.t2,#s-stdhub .ckey .t2{color:var(--pencil)} #s-stdhub table.chart tbody tr:hover td.t1,#s-stdhub table.chart tbody tr:hover td.t2{color:#fff}
   #s-stdhub table.chart tbody td{border-bottom:0} #s-stdhub table.chart tbody tr.e td,#s-stdhub table.chart tbody tr.sub td{border-top:1px solid var(--pencil)} #s-stdhub table.chart tbody tr.e td:nth-child(2){font-weight:700} #s-stdhub table.chart{border-bottom:1px solid var(--pencil)}
   #s-stdhub .ckey{font:300 15px/1.7 Roboto,sans-serif;margin:var(--sp-medium) 0 0}

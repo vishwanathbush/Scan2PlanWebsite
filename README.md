@@ -1,12 +1,12 @@
 # Scan2Plan website · handoff for hosting
 
-Version 94j · 2026-11-11. One static site. No build step, no server code, no framework.
+Version 99d · 2026-12-11. One static site. No build step, no server code, no framework.
 
 ## What is here
 
 - `index.html`, and one `index.html` in each route's folder (`/work/`, `/case/castle/`, `/assurance/`, `/articles/`, `/article/lod-is-a-language/`, `/about/`, `/faq/`, `/book/`, `/legal/privacy/`, 39 in all). Each file is the whole site with that page shown first and that page's own `<title>`, description, canonical, Open Graph tags and JSON-LD (Organization and WebSite on every page; Article and BreadcrumbList on the papers; BreadcrumbList on the case studies; FAQPage on the FAQ). A small router at the end of the file switches pages in place by the URL path (history API), so navigation stays instant. The old `#/…` links still work and are rewritten to their paths.
 - `sitemap.xml`, `robots.txt`, `404.html` (the site with no page shown; for an address it does not know, the router shows the Home page and sets the address to `/`. There is no separate not-found page: the owner wants a lost visitor to land on Home).
-- `img/` · the pictures the pages use (`img/inl/` pictures that were once inlined, `img/cases/` the case studies, `img/cap/` the Capabilities rows, `img/og/` the share pictures).
+- `img/` · the pictures the pages use (`img/inl/` pictures that were once inlined, `img/cases/` the case studies, `img/cap/` the Capabilities rows, `img/vc/` the Castle comparison and the houses of the chart's scale, `img/og/` the share pictures).
 - `hero/` · the Home page's opening animation (`hero.js`, an ES module) and its pictures.
 - `img/aviation-hero.mp4` · one film (20 seconds, silent, H.264, 1280 × 720, 5.7 MB). It plays as a silent loop in two places: the Home page's opening screen and the Aviation Terminal block on `/work/`. `img/aviation-hero-poster.webp` is its first frame, shown until the film starts. The page asks for the film only when its block is on screen, and not at all when the visitor's system asks for reduced motion. The host must serve `.mp4` as `video/mp4` and answer byte-range requests (every static host named below does); Safari will not play it otherwise.
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
@@ -78,9 +78,9 @@ One more gate has no file yet: "Scan2Plan BIM Standards" (the button "Download S
 
 ### Downloads waiting on files
 
-Nothing on the site offers a file that does not exist. These are hidden until the owner supplies them; each returns by deleting one line in the owner's build:
+Nothing on the site offers a file that does not exist. These are not shown until the owner supplies them:
 
-- the RFP clauses as Word files (18) and the insert pack, on `/spec/language/` (COPY on each clause copies its text today);
+- the RFP clauses as Word files (13) and the insert pack, on `/spec/language/` (COPY on each clause copies its text today);
 - the RFP items above are the only ones left.
 
 The Sample Vault request on `/work/samples/` takes what the visitor is looking for plus an email, and until the endpoint exists opens a mail to `building@scan2plan.io` with both filled in.
@@ -98,4 +98,5 @@ Set it to a URL that accepts `POST` with a JSON body `{file, email, page}` (a fo
 - Search: the canonical domain in the heads and the sitemap is `https://scan2plan.io`; if the site goes live elsewhere, the owner re-runs the build with that domain. Submit `sitemap.xml` in Search Console.
 - The Privacy and Accessibility pages are plain-English drafts for counsel.
 - Two Careers postings, the Workshops booking link and the Vendor Pack document are the owner's to confirm.
+- Since version 99 the chart, the clauses and the Castle comparison on `/spec/chart/`, `/spec/language/` and `/spec/castle/` are built from the owner's document Scan2Plan BIM Standards, issued 8 December 2026. The chart's download button still opens the older chart PDF (v.4), and the Castle rows the older sample files, until the owner replaces them.
 - Source of truth for the content and the build lives with the owner (the copy decks and the compile scripts); edit the content there, not in `index.html`, or the next export overwrites it. Each export is one commit on this repository, named by version.

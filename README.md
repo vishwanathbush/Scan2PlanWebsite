@@ -1,6 +1,6 @@
 # Scan2Plan website · handoff for hosting
 
-Version 99d · 2026-12-11. One static site. No build step, no server code, no framework.
+Version 100 · 2026-12-28. One static site. No build step, no server code, no framework.
 
 ## What is here
 
@@ -64,17 +64,15 @@ Twenty-four downloads sit behind an email gate (all but the first two since 2026
 
 | Document | Gate on | Drive file |
 |---|---|---|
-| Client Guide v3.1 | `/assurance/` and the spec pages (`/spec/language/`, `/spec/castle/`, `/spec/chart/`); `/partners/` links to it | `drive.google.com/file/d/1mx6oX7Lo3VeZioQYLM4xjCpt2YPisr3N/view` |
-| Vendor Pack | `/work/capabilities/`; `/partners/` links to it | `drive.google.com/file/d/1KNZwMBygGsvwYLWJFuJ9-iCleKt1nUfH/view` |
-| The chart (Scan2Plan BIM Modeling Standards 2026, v.4) | `/spec/chart/` | `drive.google.com/file/d/1SDTMTF7jSEdgVmykdg2w6owD38vusAZi/view` |
+| Client Guide | `/assurance/` and the spec pages (`/spec/language/`, `/spec/castle/`, `/spec/chart/`); `/partners/` links to it | `drive.google.com/file/d/1Ueu-2bzmgpZJOi-vavlA-NVW_-leXC9N/view` |
+| Vendor Pack | `/work/capabilities/`; `/partners/` links to it | `drive.google.com/file/d/19s2GwJW-quspM8mIqJ4HRyGZvFh_f9ue/view` |
+| Scan2Plan BIM Standards | `/assurance/` and the spec pages | `drive.google.com/file/d/16oeTaaGFv5n_MbPy7mzGoPHOUnctQ2I_/view` |
 | The Castle · Revit (three `.RVT`) | `/spec/castle/` | `drive.google.com/drive/folders/1vN5fwD83R57YEyo70y-rLGjFqMgN9gg3` |
 | The Castle · AutoCAD (three `.DWG`) | `/spec/castle/` | `drive.google.com/drive/folders/1ul_hDFib8FuAZa_XTdkcQLvUpzk24gPJ` |
 | The Castle · PDF (three sheet sets) | `/spec/castle/` | `drive.google.com/drive/folders/1BnMJ5if4qZvBaGmlhKmaVXux2SoeMIA6` |
 | Samples: 18 files (the Castle and Farm Estate, LoD 200, 300, 350, in Revit, AutoCAD and PDF) | `/work/samples/` | one Drive file each; the list is `_SAMPLES` in `gate_patch.py` |
 
 Every file and folder must stay shared as "anyone with the link" on the owner's Drive, or the gate opens a sign-in page.
-
-One more gate has no file yet: "Scan2Plan BIM Standards" (the button "Download Scan2Plan BIM Standards (PDF)" under the three cards on `/assurance/`). It takes the address and says "Not on the site yet. Tell us where to send it." When the owner supplies the PDF, add its link to `window.GATE_URL` under that name.
 
 ### Downloads waiting on files
 
@@ -91,12 +89,12 @@ Every form on the site posts to one endpoint. In `index.html` (and, because ever
 
     window.GATE_ENDPOINT=""
 
-Set it to a URL that accepts `POST` with a JSON body `{file, email, page}` (a form service, a serverless function, or the CRM). `file` is the document name from the tables above, or `"Sample Vault · <what the visitor typed>"`. While it is empty, the gates only log to the browser console and the Sample Vault request falls back to mail. The simplest change is a one-line find-and-replace across the 40 html files; the owner can also set it in the build and re-export.
+Set it to a URL that accepts `POST` with a JSON body `{file, email, page}`, sent as `text/plain` without CORS (a Google Sheet script, a form service, or the CRM). `file` is the document name from the tables above, or `"Sample Vault · <what the visitor typed>"`. While it is empty, the gates only log to the browser console and the Sample Vault request falls back to mail. The simplest change is a one-line find-and-replace across the 40 html files.
 
 ## Owner's notes
 
 - Search: the canonical domain in the heads and the sitemap is `https://scan2plan.io`; if the site goes live elsewhere, the owner re-runs the build with that domain. Submit `sitemap.xml` in Search Console.
 - The Privacy and Accessibility pages are plain-English drafts for counsel.
 - Two Careers postings, the Workshops booking link and the Vendor Pack document are the owner's to confirm.
-- Since version 99 the chart, the clauses and the Castle comparison on `/spec/chart/`, `/spec/language/` and `/spec/castle/` are built from the owner's document Scan2Plan BIM Standards, issued 8 December 2026. The chart's download button still opens the older chart PDF (v.4), and the Castle rows the older sample files, until the owner replaces them.
-- Source of truth for the content and the build lives with the owner (the copy decks and the compile scripts); edit the content there, not in `index.html`, or the next export overwrites it. Each export is one commit on this repository, named by version.
+- Since version 99 the chart, the clauses and the Castle comparison on `/spec/chart/`, `/spec/language/` and `/spec/castle/` are built from the owner's document Scan2Plan BIM Standards, issued 8 December 2026. The Castle rows open the older sample files until the owner replaces them under the same links.
+- From version 100 this repository is the source. The older build folder on the owner's Mac does not have these changes; an export from it would bring back the old words and the broken menu.

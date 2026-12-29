@@ -1,14 +1,18 @@
 # Scan2Plan website · handoff for hosting
 
-Version 100 · 2026-12-28. One static site. No build step, no server code, no framework.
+Version 101 · 2026-12-29. One static site. No build step, no server code, no framework.
 
 ## What is here
 
-- `index.html`, and one `index.html` in each route's folder (`/work/`, `/case/castle/`, `/assurance/`, `/articles/`, `/article/lod-is-a-language/`, `/about/`, `/faq/`, `/book/`, `/legal/privacy/`, 39 in all). Each file is the whole site with that page shown first and that page's own `<title>`, description, canonical, Open Graph tags and JSON-LD (Organization and WebSite on every page; Article and BreadcrumbList on the papers; BreadcrumbList on the case studies; FAQPage on the FAQ). A small router at the end of the file switches pages in place by the URL path (history API), so navigation stays instant. The old `#/…` links still work and are rewritten to their paths.
+- `index.html`, and one `index.html` in each route's folder (`/work/`, `/case/castle/`, `/assurance/`, `/articles/`, `/article/lod-is-a-language/`, `/about/`, `/faq/`, `/book/`, `/legal/privacy/`, 72 in all, 33 of them podcast episodes). Each file is the whole site with that page shown first and that page's own `<title>`, description, canonical, Open Graph tags and JSON-LD (Organization and WebSite on every page; Article and BreadcrumbList on the papers; BreadcrumbList on the case studies; FAQPage on the FAQ). A small router at the end of the file switches pages in place by the URL path (history API), so navigation stays instant. The old `#/…` links still work and are rewritten to their paths.
 - `sitemap.xml`, `robots.txt`, `404.html` (the site with no page shown; for an address it does not know, the router shows the Home page and sets the address to `/`. There is no separate not-found page: the owner wants a lost visitor to land on Home).
 - `img/` · the pictures the pages use (`img/inl/` pictures that were once inlined, `img/cases/` the case studies, `img/cap/` the Capabilities rows, `img/vc/` the Castle comparison and the houses of the chart's scale, `img/og/` the share pictures).
 - `hero/` · the Home page's opening animation (`hero.js`, an ES module) and its pictures.
-- `img/aviation-hero.mp4` · one film (20 seconds, silent, H.264, 1280 × 720, 5.7 MB). It plays as a silent loop in two places: the Home page's opening screen and the Aviation Terminal block on `/work/`. `img/aviation-hero-poster.webp` is its first frame, shown until the film starts. The page asks for the film only when its block is on screen, and not at all when the visitor's system asks for reduced motion. The host must serve `.mp4` as `video/mp4` and answer byte-range requests (every static host named below does); Safari will not play it otherwise.
+- Three silent films, H.264, each shown as a still until it starts:
+  - `img/aviation-hero.mp4` · 20 seconds, 1280 × 720, 5.7 MB. It loops on Home's opening screen and in the Aviation Terminal block on `/work/`.
+  - `img/queens-hero.mp4` · 20 seconds, 1280 × 720, 5.4 MB. It loops in the City Block With Rails block on `/work/` and in its tile on Home.
+  - `img/scan-to-bim.mp4` · 10 seconds, 1500 × 688, 1.4 MB. It loops in a band on `/work/capabilities/`.
+  - The stills are the `-poster.webp` files beside them. The page asks for a film only when its block is on screen, and not at all when the visitor's system asks for reduced motion. The host must serve `.mp4` as `video/mp4` and answer byte-range requests (every static host named below does); Safari will not play it otherwise.
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
 
 ## To run it
@@ -89,7 +93,7 @@ Every form on the site posts to one endpoint. In `index.html` (and, because ever
 
     window.GATE_ENDPOINT=""
 
-Set it to a URL that accepts `POST` with a JSON body `{file, email, page}`, sent as `text/plain` without CORS (a Google Sheet script, a form service, or the CRM). `file` is the document name from the tables above, or `"Sample Vault · <what the visitor typed>"`. While it is empty, the gates only log to the browser console and the Sample Vault request falls back to mail. The simplest change is a one-line find-and-replace across the 40 html files.
+Set it to a URL that accepts `POST` with a JSON body `{file, email, page}`, sent as `text/plain` without CORS (a Google Sheet script, a form service, or the CRM). `file` is the document name from the tables above, or `"Sample Vault · <what the visitor typed>"`. While it is empty, the gates only log to the browser console and the Sample Vault request falls back to mail. The simplest change is a one-line find-and-replace across the 73 html files.
 
 ## Owner's notes
 
@@ -97,4 +101,5 @@ Set it to a URL that accepts `POST` with a JSON body `{file, email, page}`, sent
 - The Privacy and Accessibility pages are plain-English drafts for counsel.
 - Two Careers postings, the Workshops booking link and the Vendor Pack document are the owner's to confirm.
 - Since version 99 the chart, the clauses and the Castle comparison on `/spec/chart/`, `/spec/language/` and `/spec/castle/` are built from the owner's document Scan2Plan BIM Standards, issued 8 December 2026. The Castle rows open the older sample files until the owner replaces them under the same links.
+- Version 101 gives each podcast episode its own page, title and address, and shows all the Home page's deliverables and steps to a visitor who turns animation off or prints. Nothing changes for other visitors.
 - From version 100 this repository is the source. The older build folder on the owner's Mac does not have these changes; an export from it would bring back the old words and the broken menu.

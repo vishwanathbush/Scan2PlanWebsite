@@ -1,24 +1,4 @@
-// Shared by every page: old saved addresses, the menu, and counting numbers.
-
-// Old saved addresses (/#/case/castle) open the page they named.
-(function () {
-  var NAMES = {
-    proof: 'work', procurement: 'work/capabilities', 'work/vault': 'work/samples',
-    standards: 'assurance', guide: 'assurance', program: 'partners', ceu: 'workshops',
-    team: 'about', contact: 'book', spec: 'spec/language', legal: 'legal/terms',
-    article: 'articles', 'case': 'work'
-  };
-  function openOld() {
-    if (location.hash.indexOf('#/') !== 0) return;
-    var bits = location.hash.slice(2).split('#');
-    var path = bits[0].replace(/^\/+|\/+$/g, '');
-    if (path.indexOf('standards/') === 0) path = 'assurance';
-    if (NAMES[path]) path = NAMES[path];
-    location.replace('/' + (path ? path + '/' : '') + (bits[1] ? '#' + bits[1] : ''));
-  }
-  openOld();
-  addEventListener('hashchange', openOld);
-})();
+// Shared by every page: the menu, counting numbers, accordions, the ribbon and the silent films.
 
 // Menu
 (function () {
@@ -83,4 +63,57 @@
       requestAnimationFrame(tick);
     }, { threshold: .6 }).observe(el);
   });
+})();
+
+// One accordion open at a time in each group.
+document.querySelectorAll('details.acc:not([data-open])').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (!d.open) return;
+    d.parentElement.querySelectorAll('details.acc[open]').forEach(function (other) {
+      if (other !== d) other.open = false;
+    });
+  });
+});
+
+// A link to a bare # is a button in disguise: it must not jump to the top.
+document.addEventListener('click', function (e) {
+  var link = e.target.closest('a');
+  if (link && link.getAttribute('href') === '#') e.preventDefault();
+});
+
+// The blue ribbon (About, Partners) drifts a few pixels with the scroll.
+(function () {
+  var ribbon = document.querySelector('#s-about .ribbon, #s-program .ribbon');
+  if (!ribbon) return;
+  function drift() {
+    var p = scrollY / Math.max(1, document.body.scrollHeight - innerHeight);
+    ribbon.style.setProperty('--dy', (p * 6 - 3).toFixed(2) + 'px');
+    ribbon.style.setProperty('--dx', (Math.sin(p * 6.283) * 1.5).toFixed(2) + 'px');
+  }
+  addEventListener('scroll', drift, { passive: true });
+  drift();
+})();
+
+// A silent film is fetched and played only while it is on screen. It stays a still when the visitor asks for less motion.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function watch(selector, amount) {
+    var films = document.querySelectorAll(selector);
+    if (!films.length) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var film = entry.target;
+        if (!entry.isIntersecting) {
+          if (film.src) film.pause();
+          return;
+        }
+        if (!film.src) film.src = film.dataset.src;
+        var playing = film.play();
+        if (playing && playing.catch) playing.catch(function () {});
+      });
+    }, { threshold: amount });
+    films.forEach(function (film) { observer.observe(film); });
+  }
+  watch('.splash-v, .card-v', .1);
+  watch('.phv', .25);
 })();

@@ -1,0 +1,31 @@
+/* Loaded only when scripts are off: shows the words that a script would bring in. */
+
+/* Home: the deliverables and the steps, laid out as they are in print. */
+#s-home .seq6, #s-home .seq6 .seq-in, #s-home .seq6 .stage { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+#s-home .seq6 .seq-in, #s-home .seq6 .stage { position: relative !important; top: auto !important; }
+#s-home .seq6 .seq-stage, #s-home .seq6 .wband, #s-home .seq6 .ghost, #s-home .seq6 .ribbon, #s-home .seq6 .gloss, #s-home .seq6 .seq-bar { display: none !important; }
+#s-home .gets, #s-home .steps { position: static !important; width: auto !important; height: auto !important; display: grid !important; margin: 0 !important; background: #fff; }
+#s-home .gets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; padding: 48px 24px 24px; }
+#s-home .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; padding: 24px 24px 48px; }
+#s-home .gets .cap { position: static !important; opacity: 1 !important; }
+#s-home .gets .big { font-size: 22px !important; }
+#s-home .gets li { opacity: 1 !important; transform: none !important; }
+#s-home .step { opacity: 1 !important; }
+#s-home .step p { display: block !important; }
+#s-home .reveal { opacity: 1 !important; transform: none !important; }
+@media (max-width: 900px) {
+  #s-home .gets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #s-home .steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Start a Project: the timeline, already drawn. */
+#s-book .tlx .sg { transform: none !important; animation: none !important; }
+#s-book .tlx .nd, #s-book .tlx .lb, #s-book .tlx .tgap, #s-book .tlx .ah { opacity: 1 !important; animation: none !important; }
+
+/* Home: every quote, one under the other, without the arrows. */
+#s-home .vouch { height: auto !important; min-height: 0 !important; padding: 64px 24px; }
+#s-home .vouch > * { position: static !important; }
+#s-home .v-marks { width: auto !important; height: auto !important; flex-wrap: wrap; justify-content: center !important; }
+#s-home .v-mid { width: auto !important; height: auto !important; }
+#s-home .vs { grid-area: auto !important; opacity: 1 !important; padding: 24px 0; }
+#s-home .v-p, #s-home .v-x { display: none !important; }

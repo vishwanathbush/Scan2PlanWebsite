@@ -1589,3 +1589,12 @@ body:has(#s-work.active) .navpad{display:none}
 #cv-box{cursor:default;background:#fff;flex-direction:column;justify-content:flex-start;gap:10px;padding:56px 16px 16px}#cv-box .cv-s{flex:none;height:min(60vh,75vw);width:100%;display:flex;align-items:center;justify-content:center}#cv-box img{cursor:pointer;max-width:100%;max-height:100%}#cv-box p{position:static;flex:none}#cv-box .cv-ln{flex:1 1 0;min-height:0;overflow:auto;width:min(100%,120ch);font:300 13px/1.5 Roboto,sans-serif;letter-spacing:0;cursor:text}#cv-box .cv-ln .n{font:700 11px "Roboto Mono",monospace;color:#2561F7}#cv-box button{font:700 11px "Roboto Mono",monospace;letter-spacing:.1em;border:1px solid #000;background:#fff;color:#000;padding:10px 14px;cursor:pointer}#cv-box button:hover,#cv-box button[aria-current=true]{background:#000;color:#fff}#cv-box .cv-l{flex:none;display:flex;gap:8px;justify-content:center}#cv-box .cv-x{position:absolute;top:16px;right:16px}#cv-box .cv-a{position:absolute;top:50%;transform:translateY(-50%)}#cv-box .cv-p{left:16px}#cv-box .cv-n{right:16px}@media(max-width:640px){#cv-box .cv-a{display:none}}
 /* a short fade from page to page */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
+/* a paper's top picture runs the full width of the window */
+#s-article .art-img{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+
+/* the title of a paper, an episode and a legal page rises as the page opens */
+@media (prefers-reduced-motion:no-preference){
+  #s-article .hl,#s-episode .hl,#s-legal .hl{animation:title-in var(--t-reveal) var(--ease) backwards}
+  @keyframes title-in{from{opacity:0;transform:translateY(24px)}}
+}

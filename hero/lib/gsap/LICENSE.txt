@@ -1,0 +1,2 @@
+GSAP 3.13.0, with Observer and ScrollTrigger. Copyright 2008-2025, GreenSock. All rights reserved.
+Subject to the terms at https://gsap.com/standard-license (free of charge, commercial use included).

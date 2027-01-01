@@ -1,11 +1,26 @@
 // Home: the opening animation, the captions that follow it, the reveals and the quotes.
 
-// The 3D animation loads after everything else on the page.
+// The 3D animation is fetched after everything else on the page, and starts 3 seconds later, or at once
+// when the visitor scrolls, touches, types or moves the pointer. That keeps the first screen quick on a phone.
 addEventListener('load', function () {
-  var hero = document.createElement('script');
-  hero.type = 'module';
-  hero.src = '/hero/hero.js';
-  document.body.appendChild(hero);
+  var signs = ['scroll', 'touchstart', 'pointermove', 'keydown'];
+  ['/hero/hero.js', '/hero/lib/three/three.module.min.js', '/hero/lib/gsap/gsap-core.js', '/hero/lib/gsap/CSSPlugin.js', '/hero/lib/gsap/ScrollTrigger.js'].forEach(function (file) {
+    var link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = file;
+    document.head.appendChild(link);
+  });
+  var wait = setTimeout(start, 3000);
+  function start() {
+    clearTimeout(wait);
+    signs.forEach(function (sign) { removeEventListener(sign, start); });
+    var hero = document.createElement('script');
+    hero.type = 'module';
+    hero.src = '/hero/hero.js';
+    document.body.appendChild(hero);
+  }
+  if (scrollY > 0) start();
+  else signs.forEach(function (sign) { addEventListener(sign, start, { passive: true }); });
 }, { once: true });
 
 // The captions and the steps follow the animation's bar: a step lights when the bar passes its beat.
@@ -38,7 +53,7 @@ addEventListener('load', function () {
   home.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
 })();
 
-// The quotes change every 5 seconds, and wait while the pointer is over them.
+// The quotes change every 5 seconds, and wait while the pointer is over them. For a visitor who asks for less motion only the arrows change them.
 (function () {
   var box = document.getElementById('vouch');
   var quotes = box.querySelectorAll('.vs');
@@ -50,7 +65,8 @@ addEventListener('load', function () {
     quotes[at].classList.add('on');
   }
   function stop() { clearInterval(timer); }
-  function start() { stop(); timer = setInterval(function () { go(1); }, 5000); }
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function start() { stop(); if (!still) timer = setInterval(function () { go(1); }, 5000); }
   start();
   box.querySelector('.v-p').onclick = function () { go(-1); start(); };
   box.querySelector('.v-x').onclick = function () { go(1); start(); };

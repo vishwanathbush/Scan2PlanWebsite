@@ -132,9 +132,10 @@ document.addEventListener('click', function (e) {
   drift();
 })();
 
-// A silent film is fetched and played only while it is on screen. It stays a still when the visitor asks for less motion.
+// A silent film is fetched and played only while it is on screen. It stays a still when the visitor asks for less motion. A phone gets the smaller copy.
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var small = matchMedia('(max-width:640px)').matches;
   function watch(selector, amount) {
     var films = document.querySelectorAll(selector);
     if (!films.length) return;
@@ -145,7 +146,7 @@ document.addEventListener('click', function (e) {
           if (film.src) film.pause();
           return;
         }
-        if (!film.src) film.src = film.dataset.src;
+        if (!film.src) film.src = small && film.dataset.phone || film.dataset.src;
         var playing = film.play();
         if (playing && playing.catch) playing.catch(function () {});
       });

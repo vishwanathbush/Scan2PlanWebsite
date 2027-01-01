@@ -14,7 +14,7 @@ const Q = new URLSearchParams(location.search);
 const EASE = { wipe1: gsap.parseEase('power1.inOut'), wipe: gsap.parseEase('expo.inOut'), move: gsap.parseEase('power2.inOut') };
 const CAL = Q.has('cal');            // overlay the storyboard frame, draw in blue
 const INK = 0x000000, PAPER = 0xffffff, BLUE = 0x2561f7, DEEP = 0x123ea8;
-// what the drawn model is inked in. deep (Owen's ruling, 2026-10-31): real = black, the scan = white, the model = the
+// what the drawn model is inked in. deep (the default): real = black, the scan = white, the model = the
 // deep blue, with what each level adds and the x-rays arriving in the brand blue. blue: the model in the brand blue,
 // the additions arriving in the deep. ink (the kickoff): the model in black, the additions arriving in blue.
 // ?model=ink|blue for the others
@@ -1111,12 +1111,12 @@ setProgress(state.p);
 if (REDUCED) stills();
 else if (!Q.has('p')) {
   const sticky = getComputedStyle(stage).position === 'sticky';          // the v23 band pins its own stage
-  if (!sticky) stage.style.top = '0px';   // Owen 2026-11-08: the band's top:96px is for the sticky stage; on the pinned stage GSAP copied it to the
+  if (!sticky) stage.style.top = '0px';   // The band's top:96px is for the sticky stage; on the pinned stage GSAP copied it to the
                                           // pin-spacer's inset, a 96 px black gap between the splash and the building. The nav's 96 px is the pin start.
   ScrollTrigger.create({ trigger: host, start: sticky ? 'top top' : 'top 96px', end: 'bottom bottom', pin: sticky ? false : stage, scrub: 0.5,
                          onUpdate: (self) => setProgress(self.progress) });
 }
-// Owen 2026-11-09 (phone): coming back to Home after another page, the pinned stage kept the measurements it had before the screen
+// On a phone, coming back to Home after another page, the pinned stage kept the measurements it had before the screen
 // was hidden, and the sequence broke. Whenever the route changes and Home is the active screen, the stage is refitted and
 // ScrollTrigger re-measured: once as the screen shows, once more after the route cross-fade (0.6 s) has ended.
 const rehome = () => {

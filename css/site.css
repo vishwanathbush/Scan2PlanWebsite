@@ -1093,7 +1093,7 @@ footer.fk{position:relative} footer.fk>.p-scotch{position:absolute;left:var(--ml
   #s-careers{--blue:#2561F7;--ink:#000;--pencil:#888;--whisper:#dedede;--nav:104px}
   #s-careers .screen.active{display:block} #s-careers .gname,#s-careers .dims{display:none!important} #s-careers .navpad{height:var(--nav)}
   #s-careers .cpg{margin:0 var(--mr) 0 var(--ml);padding:var(--sp-wide) 0 var(--sp-broad)}
-  #s-careers .cpg .intro{font:300 clamp(17px,1.4vw,22px)/1.4 Roboto,sans-serif;color:var(--ink);max-width:60ch;margin:var(--sp-medium) 0 var(--sp-wide)} #s-careers .cpg .intro p{margin:0 0 10px} #s-careers .cpg .intro a{color:var(--ink)}
+  #s-careers .cpg .intro{font:300 clamp(17px,1.4vw,22px)/1.4 Roboto,sans-serif;color:var(--ink);max-width:60ch;margin:var(--sp-medium) 0 var(--sp-wide)} #s-careers .cpg .intro p{margin:0 0 10px} #s-careers .cpg .intro a:not(.btn-p){color:var(--ink)}
   #s-careers .cpg .sub{font:300 17px/1.5 Roboto,sans-serif;color:var(--grey-on-white);margin:0 0 14px} #s-careers .cpg .cp-body{font:300 17px/1.55 Roboto,sans-serif;margin:0 0 12px} #s-careers .cpg .cp-body b{font-weight:700}
   #s-careers .cpg .btn-p{display:inline-block;margin-top:8px;padding:12px 18px;background:var(--blue);color:#fff;text-decoration:none;font:700 11px 'Roboto Mono',monospace;letter-spacing:.12em}
 

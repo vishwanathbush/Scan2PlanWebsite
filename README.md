@@ -1,37 +1,119 @@
-# Scan2Plan website · handoff for hosting
+# Scan2Plan website
 
-Version 101 · 2026-12-29. One static site. No build step, no server code, no framework.
+Plain HTML, CSS and JavaScript. No build step, no framework, no server code. Edit a file, save it, and that is the site.
 
 ## What is here
 
-- `index.html`, and one `index.html` in each route's folder (`/work/`, `/case/castle/`, `/assurance/`, `/articles/`, `/article/lod-is-a-language/`, `/about/`, `/faq/`, `/book/`, `/legal/privacy/`, 72 in all, 33 of them podcast episodes). Each file is the whole site with that page shown first and that page's own `<title>`, description, canonical, Open Graph tags and JSON-LD (Organization and WebSite on every page; Article and BreadcrumbList on the papers; BreadcrumbList on the case studies; FAQPage on the FAQ). A small router at the end of the file switches pages in place by the URL path (history API), so navigation stays instant. The old `#/…` links still work and are rewritten to their paths.
-- `sitemap.xml`, `robots.txt`, `404.html` (the site with no page shown; for an address it does not know, the router shows the Home page and sets the address to `/`. There is no separate not-found page: the owner wants a lost visitor to land on Home).
-- `img/` · the pictures the pages use (`img/inl/` pictures that were once inlined, `img/cases/` the case studies, `img/cap/` the Capabilities rows, `img/vc/` the Castle comparison and the houses of the chart's scale, `img/og/` the share pictures).
-- `hero/` · the Home page's opening animation (`hero.js`, an ES module) and its pictures.
-- Three silent films, H.264, each shown as a still until it starts:
-  - `img/aviation-hero.mp4` · 20 seconds, 1280 × 720, 5.7 MB. It loops on Home's opening screen and in the Aviation Terminal block on `/work/`.
-  - `img/queens-hero.mp4` · 20 seconds, 1280 × 720, 5.4 MB. It loops in the City Block With Rails block on `/work/` and in its tile on Home.
-  - `img/scan-to-bim.mp4` · 10 seconds, 1500 × 688, 1.4 MB. It loops in a band on `/work/capabilities/`.
-  - The stills are the `-poster.webp` files beside them. The page asks for a film only when its block is on screen, and not at all when the visitor's system asks for reduced motion. The host must serve `.mp4` as `video/mp4` and answer byte-range requests (every static host named below does); Safari will not play it otherwise.
-- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
+| Where | What |
+|---|---|
+| `index.html`, and an `index.html` in each page's folder | The 72 pages, one file for each address: `/faq/` is `faq/index.html`. 33 of them are podcast episodes. Each file holds only its own words, the menu, the footer and the pop-ups it uses |
+| `404.html` | Opens the nearest page for an unknown address, with one line that says so |
+| `projects/`, `newslettermockup_best/`, `scan2plan-terms-conditions/` | 15 small forwarding pages for addresses from the old site |
+| `css/site.css` | The whole design, shared by every page. `css/no-scripts.css` is used only when scripts are off |
+| `js/` | Small scripts. `site.js` and `old-addresses.js` are on every page; the others serve the pages they are named after |
+| `hero/` | The Home animation, with its own copies of three.js and GSAP in `hero/lib/` |
+| `fonts/` | Roboto, Roboto Mono and Libre Baskerville, with their licences |
+| `img/` | Pictures and five silent films. `-phone` films are smaller copies for phones; the still shown before a film starts is the `-poster.webp` beside it |
+| `sitemap.xml`, `robots.txt`, `.well-known/security.txt` | For search engines and security researchers |
 
-## To run it
+To look at it on your own computer, run `python3 -m http.server` in this folder and open `http://localhost:8000`. Opening a file by double-clicking does not work, because the links start at the top of the site.
 
-Serve the folder at the root of a domain (GitHub Pages with a custom domain, Netlify, S3 + CloudFront, nginx). Asset and link paths are root-relative (`/img/…`, `/case/castle/`), so it must sit at the domain root, not in a subfolder. No rewrite rule is needed: every route is a real folder with its own `index.html`. Serve `404.html` for unknown paths. It does not open from disk (root paths); use any local static server to preview, for example `python3 -m http.server` in this folder.
+## How to change things
 
-## Everything the site reaches outside this folder
+### The menu or the footer
 
-If the host sets a Content-Security-Policy or blocks third-party requests, these are the domains to allow.
+The same menu and footer are written into 73 files: the 72 pages and `404.html`. Change them all at once with find and replace:
 
-### Scripts and fonts (every page)
+1. Open this folder in an editor that can search every file, such as Visual Studio Code (Edit, then Replace in Files).
+2. Limit the search to `*.html`.
+3. Find only the part from `href` to the end of the link, for example `href="/about/">About</a>`. The start of a menu link differs between pages, because the current section is marked with `class="on"`.
+4. Look through the results. The editor should list 73 files. Fewer means that some pages would be missed; the same link can also appear in a page's own words.
+5. Replace all.
 
-| What | Where | Used by |
-|---|---|---|
-| Roboto 300/400/700, Roboto Mono 700, Libre Baskerville Bold Italic, Noto Sans Math, Noto Sans Symbols 2 | `fonts.googleapis.com`, `fonts.gstatic.com` | all pages |
-| three.js 0.170.0 (`build/three.module.js`, `examples/jsm/`) | `cdn.jsdelivr.net` | the Home hero animation |
-| GSAP 3.13.0 (`index.js`, `ScrollTrigger.js`) | `cdn.jsdelivr.net` | the Home hero and the scroll reveals |
+The menu is between `<nav id="topnav">` and `</nav>`. The footer is between `<footer class="fk">` and `</footer>`.
 
-No analytics tag is installed. Add one before `</head>` if wanted; the Privacy page should then say so.
+### The words on a page
+
+Edit that page's `index.html`. If its title or description changes, change it in every place near the top of the file: `<title>`, `description`, the `og:` and `twitter:` lines, and the block that starts with `application/ld+json`. On the FAQ, each answer is also in that block, and the two must say the same thing.
+
+### A new page
+
+Copy the folder of a similar page, change its words and every address near the top, then add the address to `sitemap.xml`. Give it one `<h1>`.
+
+### A page that moves
+
+Copy one of the folders in `projects/` to the old address and change the three places that name the new one. When the host can forward addresses itself, use that instead (see below).
+
+### A new version of a shared file
+
+If the host stores `css/site.css` or a script for a long time, returning visitors may see the old one for that long. Keep the storage time short for these files, as below.
+
+## Before this replaces the live site
+
+**The forms save nothing yet.** Each download asks for an email address. Until the address of a saving service is set, that email address is lost, and the Sample Vault request opens the visitor's own mail program instead.
+
+1. Find out where the live site's forms send their entries today, and get a copy of what they have collected.
+2. In `js/gate.js`, set `window.GATE_ENDPOINT` to the address of a service that saves them, such as a Google Sheet script. It is set only there.
+3. Send one test through a download and one through the Sample Vault, and check that both arrive.
+
+The service must accept a `POST` whose body is JSON text, `{"file": …, "email": …, "page": …}`, sent as `text/plain`. The page cannot read a reply, so it cannot tell a visitor that saving failed. The address is visible to anyone who reads the page, so it must only add entries and never show them.
+
+## What the host must set
+
+The site must sit at the top of a domain, not in a subfolder.
+
+| Setting | Value |
+|---|---|
+| Main address | `https://scan2plan.io`. Forward `http://` and `www.` to it permanently (301 or 308) |
+| Slash at the end | Keep it: `/faq/`, and forward `/faq` to `/faq/`. Every link, the sitemap and each page's own address use the slash. GitHub Pages does this by itself. On Vercel, set `trailingSlash` to `true` |
+| Unknown addresses | Serve `404.html` with status 404 |
+| Old addresses | Forward the 15 in the table below permanently (301 or 308). The forwarding pages do the job until then |
+| Compression | Brotli or gzip for HTML, CSS, JavaScript, SVG and XML |
+| Storage time (`Cache-Control`) | HTML, CSS and JavaScript: `no-cache`. Pictures, films and fonts: 30 days or more |
+| Films | Type `video/mp4`, and answer requests for part of a file (`Range`). Safari needs both |
+| `.well-known/` | Publish it. Some hosts skip folders that start with a dot |
+| Connection | HTTP/2 or HTTP/3, TLS 1.2 or newer, IPv6 |
+| Reader access | Do not block search engines or AI readers |
+
+Headers for every page:
+
+```
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: frame-ancestors 'self'
+```
+
+Do not add `X-XSS-Protection`. A fuller `Content-Security-Policy` is possible. It must allow the site itself, inline styles, the inline `importmap`, `speculationrules` and `application/ld+json` blocks, the three frames below, and the address of the service that saves the forms. Try it in report-only mode first.
+
+Once, with the domain: a CAA record that names who may issue certificates, and DNSSEC if the registrar offers it. After the move: send `sitemap.xml` to Google Search Console and Bing Webmaster Tools, and set up a monitor that reports when the site is down.
+
+### Old addresses
+
+| Old address | Goes to |
+|---|---|
+| `/newslettermockup_best` | `/assurance/` |
+| `/projects/33-35-academy-st` | `/work/` |
+| `/projects/athletic-center` | `/work/` |
+| `/projects/demand-better-rfps` | `/article/demand-better-rfps/` |
+| `/projects/facades-in-a-ny-minute` | `/article/facades/` |
+| `/projects/introducing-our-bimcad-standards` | `/article/bimcad-standards/` |
+| `/projects/lod-300-commercial-case-study` | `/work/` |
+| `/projects/native-archicad-support` | `/article/native-archicad-support/` |
+| `/projects/residential-case-study` | `/work/` |
+| `/projects/scan2plan-founder-v-owen-bush-on-entrearchitect-studio-podcast` | `/about/` |
+| `/projects/scan2plan-landscape` | `/article/scan2plan-landscape/` |
+| `/projects/special-projects` | `/article/special-projects/` |
+| `/projects/why-scan2plan-is-faster` | `/article/why-faster/` |
+| `/projects` | `/work/` |
+| `/scan2plan-terms-conditions` | `/legal/terms/` |
+
+The list came from search results. Whoever runs the live site may have more.
+
+## What the site reaches outside this folder
+
+Fonts and scripts all come from this folder. No analytics is installed. If one is added, the Privacy page must say so.
 
 ### Embedded frames
 
@@ -60,11 +142,9 @@ No analytics tag is installed. Add one before `</head>` if wanted; the Privacy p
 | `/book/` (the three Open the Door links), `/careers/`, `/podcast/` | `v@scan2plan.io` | `mailto:` links with a subject filled in; the address is in the link, not printed |
 | footer (every page), `/book/` | `(518) 362-2403` | a `tel:+15183622403` link |
 
-Mail is the fallback for every form until the endpoint below exists.
+## Downloads
 
-### Downloadable documents (Google Drive)
-
-Twenty-four downloads sit behind an email gate (all but the first two since 2026-12-04). The gate asks for an address, records it (see the endpoint), then opens the Drive file in a new tab.
+Twenty-four downloads ask for an email address and then open a file on Google Drive. The list of files is at the top of `js/gate.js`.
 
 | Document | Gate on | Drive file |
 |---|---|---|
@@ -74,32 +154,15 @@ Twenty-four downloads sit behind an email gate (all but the first two since 2026
 | The Castle · Revit (three `.RVT`) | `/spec/castle/` | `drive.google.com/drive/folders/1vN5fwD83R57YEyo70y-rLGjFqMgN9gg3` |
 | The Castle · AutoCAD (three `.DWG`) | `/spec/castle/` | `drive.google.com/drive/folders/1ul_hDFib8FuAZa_XTdkcQLvUpzk24gPJ` |
 | The Castle · PDF (three sheet sets) | `/spec/castle/` | `drive.google.com/drive/folders/1BnMJ5if4qZvBaGmlhKmaVXux2SoeMIA6` |
-| Samples: 18 files (the Castle and Farm Estate, LoD 200, 300, 350, in Revit, AutoCAD and PDF) | `/work/samples/` | one Drive file each; the list is `_SAMPLES` in `gate_patch.py` |
+| Samples: 18 files (the Castle and Farm Estate, LoD 200, 300, 350, in Revit, AutoCAD and PDF) | `/work/samples/` | one Drive file each; the list is in `js/gate.js` |
 
-Every file and folder must stay shared as "anyone with the link" on the owner's Drive, or the gate opens a sign-in page.
+Every file and folder must stay shared as "anyone with the link", or the visitor meets a sign-in page.
 
-### Downloads waiting on files
+The 13 RFP clauses on `/spec/language/` have a COPY button. They will need a download link if Word versions are made.
 
-Nothing on the site offers a file that does not exist. These are not shown until the owner supplies them:
+## To remember
 
-- the RFP clauses as Word files (13) and the insert pack, on `/spec/language/` (COPY on each clause copies its text today);
-- the RFP items above are the only ones left.
-
-The Sample Vault request on `/work/samples/` takes what the visitor is looking for plus an email, and until the endpoint exists opens a mail to `building@scan2plan.io` with both filled in.
-
-## What needs hooking up (the only server-side work)
-
-Every form on the site posts to one endpoint. In `index.html` (and, because every route's file is a copy of the page, in each `*/index.html`) find:
-
-    window.GATE_ENDPOINT=""
-
-Set it to a URL that accepts `POST` with a JSON body `{file, email, page}`, sent as `text/plain` without CORS (a Google Sheet script, a form service, or the CRM). `file` is the document name from the tables above, or `"Sample Vault · <what the visitor typed>"`. While it is empty, the gates only log to the browser console and the Sample Vault request falls back to mail. The simplest change is a one-line find-and-replace across the 73 html files.
-
-## Owner's notes
-
-- Search: the canonical domain in the heads and the sitemap is `https://scan2plan.io`; if the site goes live elsewhere, the owner re-runs the build with that domain. Submit `sitemap.xml` in Search Console.
-- The Privacy and Accessibility pages are plain-English drafts for counsel.
-- Two Careers postings, the Workshops booking link and the Vendor Pack document are the owner's to confirm.
-- Since version 99 the chart, the clauses and the Castle comparison on `/spec/chart/`, `/spec/language/` and `/spec/castle/` are built from the owner's document Scan2Plan BIM Standards, issued 8 December 2026. The Castle rows open the older sample files until the owner replaces them under the same links.
-- Version 101 gives each podcast episode its own page, title and address, and shows all the Home page's deliverables and steps to a visitor who turns animation off or prints. Nothing changes for other visitors.
-- From version 100 this repository is the source. The older build folder on the owner's Mac does not have these changes; an export from it would bring back the old words and the broken menu.
+- `.well-known/security.txt` expires on 31 December 2027. Give it a new date before then.
+- The Privacy and Accessibility pages are plain-English drafts for a lawyer to read.
+- The chart, the clauses and the Castle comparison under `/spec/` come from Scan2Plan BIM Standards, issued 8 December 2026. The Castle downloads are the older sample files until they are replaced under the same links.
+- This repository is the source. An export from the older build folder would undo these changes.

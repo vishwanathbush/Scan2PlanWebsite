@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework, no server code. Edi
 
 | Where | What |
 |---|---|
-| `index.html`, and an `index.html` in each page's folder | The 72 pages, one file for each address: `/faq/` is `faq/index.html`. 33 of them are podcast episodes. Each file holds only its own words, the menu, the footer and the pop-ups it uses |
+| `index.html`, and an `index.html` in each page's folder | The 73 pages, one file for each address: `/faq/` is `faq/index.html`. 33 of them are podcast episodes. Each file holds only its own words, the menu, the footer and the pop-ups it uses |
 | `404.html` | Opens the nearest page for an unknown address, with one line that says so |
 | `projects/`, `newslettermockup_best/`, `scan2plan-terms-conditions/` | 15 small forwarding pages for addresses from the old site |
 | `css/site.css` | The whole design, shared by every page. `css/no-scripts.css` is used only when scripts are off |
@@ -22,12 +22,12 @@ To look at it on your own computer, run `python3 -m http.server` in this folder 
 
 ### The menu or the footer
 
-The same menu and footer are written into 73 files: the 72 pages and `404.html`. Change them all at once with find and replace:
+The same menu and footer are written into 74 files: the 73 pages and `404.html`. Change them all at once with find and replace:
 
 1. Open this folder in an editor that can search every file, such as Visual Studio Code (Edit, then Replace in Files).
 2. Limit the search to `*.html`.
 3. Find only the part from `href` to the end of the link, for example `href="/about/">About</a>`. The start of a menu link differs between pages, because the current section is marked with `class="on"`.
-4. Look through the results. The editor should list 73 files. Fewer means that some pages would be missed; the same link can also appear in a page's own words.
+4. Look through the results. The editor should list 74 files. Fewer means that some pages would be missed; the same link can also appear in a page's own words.
 5. Replace all.
 
 The menu is between `<nav id="topnav">` and `</nav>`. The footer is between `<footer class="fk">` and `</footer>`.
@@ -110,6 +110,8 @@ Once, with the domain: a CAA record that names who may issue certificates, and D
 | `/projects` | `/work/` |
 | `/scan2plan-terms-conditions` | `/legal/terms/` |
 
+**Never remove `/scan2plan-terms-conditions`.** It is the address printed in every Scan2Plan proposal, so it must always open the current terms, with and without the last slash.
+
 The list came from search results. Whoever runs the live site may have more.
 
 ## What the site reaches outside this folder
@@ -164,6 +166,7 @@ The 13 RFP clauses on `/spec/language/` have a COPY button. They will need a dow
 ## To remember
 
 - `.well-known/security.txt` expires on 31 December 2027. Give it a new date before then.
+- `/legal/terms/` holds the current terms and shows no date. `/legal/terms-2026/` holds the terms for proposals sent before January 7, 2027. Keep it: signed proposals depend on it. It is left out of the sitemap and the menus, and search engines are asked not to list it.
 - The Privacy and Accessibility pages are plain-English drafts for a lawyer to read.
 - The chart, the clauses and the Castle comparison under `/spec/` come from Scan2Plan BIM Standards, issued 8 December 2026. The Castle downloads are the older sample files until they are replaced under the same links.
 - This repository is the source. An export from the older build folder would undo these changes.

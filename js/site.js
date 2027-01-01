@@ -106,12 +106,24 @@
 // One accordion open at a time in each group.
 document.querySelectorAll('details.acc:not([data-open])').forEach(function (d) {
   d.addEventListener('toggle', function () {
-    if (!d.open) return;
+    if (!d.open || document.documentElement.classList.contains('all-open')) return;
     d.parentElement.querySelectorAll('details.acc[open]').forEach(function (other) {
       if (other !== d) other.open = false;
     });
   });
 });
+
+// The chart's EXPAND ALL opens every group, and then closes them all.
+(function () {
+  var button = document.querySelector('.picks .all');
+  if (!button) return;
+  button.hidden = false;
+  button.addEventListener('click', function () {
+    var open = document.documentElement.classList.toggle('all-open');
+    document.querySelectorAll('details.acc').forEach(function (d) { d.open = open; });
+    button.textContent = open ? 'CLOSE ALL' : 'EXPAND ALL';
+  });
+})();
 
 // A link to a bare # is a button in disguise: it must not jump to the top.
 document.addEventListener('click', function (e) {

@@ -22,7 +22,7 @@
   document.addEventListener('click', function (e) {
     var view = e.target.closest('.cv-i');
     if (view) {
-      set = [].slice.call((view.closest('.trow__p') || view.parentNode).querySelectorAll('.cv-i'));
+      set = [].slice.call((view.closest('.trow__p') || view.parentNode).querySelectorAll('.cv:not([hidden]) .cv-i'));
       bar.innerHTML = set.map(function (v) {
         return '<button type="button">' + v.querySelector('.ptag').textContent.split(' · ')[0] + '</button>';
       }).join('');
@@ -41,5 +41,27 @@
   box.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') show(at + 1);
     if (e.key === 'ArrowLeft') show(at - 1);
+  });
+})();
+
+// The level picks: with none picked all three levels show; picked ones show alone, larger.
+(function () {
+  var buttons = [].slice.call(document.querySelectorAll('.picks button[data-l]'));
+  function show() {
+    var picked = buttons.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })
+      .map(function (b) { return b.dataset.l; });
+    document.querySelectorAll('.trow__p').forEach(function (row) {
+      row.dataset.shown = picked.length || 3;
+      row.querySelectorAll('.cv').forEach(function (view, column) {
+        view.hidden = picked.length > 0 && picked.indexOf(buttons[column].dataset.l) < 0;
+      });
+    });
+  }
+  buttons.forEach(function (button) {
+    button.disabled = false;
+    button.addEventListener('click', function () {
+      button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+      show();
+    });
   });
 })();

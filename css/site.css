@@ -1759,3 +1759,12 @@ body:has(#s-work.active) .navpad{display:none}
 
 /* FAQ: the link at the end of four answers */
 #s-faq .ab .more{margin-top:12px} #s-faq .more a{color:#000;text-decoration:underline;text-underline-offset:4px} #s-faq .more a:hover{color:var(--blue)}
+
+/* the working picks over the chart and the Castle comparison */
+.picks button{border:0;padding:0;background:none;color:inherit;font-size:inherit;letter-spacing:inherit;line-height:inherit;cursor:pointer}
+@media(hover:hover){.picks button:hover{color:var(--blue)}} .picks button[aria-pressed="true"]{color:var(--blue)} .picks button:disabled{color:inherit;cursor:default}
+.picks button[aria-pressed="true"]{box-shadow:0 3px 0 -1px var(--blue)}
+.picks .all{margin-left:auto;font-family:inherit;font-weight:300;color:var(--grey-on-white)}
+#s-stdhub .trow__p .cv[hidden]{display:none}
+#s-stdhub .spec-panel .trow__p:is([data-shown="1"],[data-shown="2"]){grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){#s-stdhub .spec-panel .trow__p[data-shown="1"]{grid-template-columns:1fr}}

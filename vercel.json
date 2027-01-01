@@ -1,0 +1,274 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/newslettermockup_best",
+      "destination": "/assurance/",
+      "permanent": true
+    },
+    {
+      "source": "/newslettermockup_best/",
+      "destination": "/assurance/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/33-35-academy-st",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/33-35-academy-st/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/athletic-center",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/athletic-center/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/demand-better-rfps",
+      "destination": "/article/demand-better-rfps/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/demand-better-rfps/",
+      "destination": "/article/demand-better-rfps/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/facades-in-a-ny-minute",
+      "destination": "/article/facades/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/facades-in-a-ny-minute/",
+      "destination": "/article/facades/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/introducing-our-bimcad-standards",
+      "destination": "/article/bimcad-standards/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/introducing-our-bimcad-standards/",
+      "destination": "/article/bimcad-standards/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/lod-300-commercial-case-study",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/lod-300-commercial-case-study/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/native-archicad-support",
+      "destination": "/article/native-archicad-support/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/native-archicad-support/",
+      "destination": "/article/native-archicad-support/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/residential-case-study",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/residential-case-study/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/scan2plan-founder-v-owen-bush-on-entrearchitect-studio-podcast",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/scan2plan-founder-v-owen-bush-on-entrearchitect-studio-podcast/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/scan2plan-landscape",
+      "destination": "/article/scan2plan-landscape/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/scan2plan-landscape/",
+      "destination": "/article/scan2plan-landscape/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/special-projects",
+      "destination": "/article/special-projects/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/special-projects/",
+      "destination": "/article/special-projects/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/why-scan2plan-is-faster",
+      "destination": "/article/why-faster/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/why-scan2plan-is-faster/",
+      "destination": "/article/why-faster/",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/scan2plan-terms-conditions",
+      "destination": "/legal/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/scan2plan-terms-conditions/",
+      "destination": "/legal/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/discovery",
+      "destination": "/book/",
+      "permanent": true
+    },
+    {
+      "source": "/discovery/",
+      "destination": "/book/",
+      "permanent": true
+    },
+    {
+      "source": "/start",
+      "destination": "/book/",
+      "permanent": true
+    },
+    {
+      "source": "/start/",
+      "destination": "/book/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/book/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/book/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/work/capabilities/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/work/capabilities/",
+      "permanent": true
+    },
+    {
+      "source": "/standards",
+      "destination": "/assurance/",
+      "permanent": true
+    },
+    {
+      "source": "/standards/",
+      "destination": "/assurance/",
+      "permanent": true
+    },
+    {
+      "source": "/input-form",
+      "destination": "https://airtable.com/embed/appmeFSst3UUcxnB9/shrBPXZCFhPRlRCz1",
+      "permanent": false
+    },
+    {
+      "source": "/input-form/",
+      "destination": "https://airtable.com/embed/appmeFSst3UUcxnB9/shrBPXZCFhPRlRCz1",
+      "permanent": false
+    },
+    {
+      "source": "/feedback",
+      "destination": "https://airtable.com/embed/appl0Tdlan4ImbbBl/shr2oJ6lVbMfi5A3v?backgroundColor=yellow",
+      "permanent": false
+    },
+    {
+      "source": "/feedback/",
+      "destination": "https://airtable.com/embed/appl0Tdlan4ImbbBl/shr2oJ6lVbMfi5A3v?backgroundColor=yellow",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/(img|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}

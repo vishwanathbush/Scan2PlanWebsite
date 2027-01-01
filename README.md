@@ -8,7 +8,8 @@ Plain HTML, CSS and JavaScript. No build step, no framework, no server code. Edi
 |---|---|
 | `index.html`, and an `index.html` in each page's folder | The 73 pages, one file for each address: `/faq/` is `faq/index.html`. 33 of them are podcast episodes. Each file holds only its own words, the menu, the footer and the pop-ups it uses |
 | `404.html` | Opens the nearest page for an unknown address, with one line that says so |
-| `projects/`, `newslettermockup_best/`, `scan2plan-terms-conditions/` | 15 small forwarding pages for addresses from the old site |
+| `projects/`, `discovery/`, `scan2plan-terms-conditions/` and seven more folders like them | 22 small forwarding pages for old and short addresses, listed below |
+| `vercel.json` | The host's settings on Vercel: the slash, the forwarding, the headers and the storage time |
 | `css/site.css` | The whole design, shared by every page. `css/no-scripts.css` is used only when scripts are off |
 | `js/` | Small scripts. `site.js` and `old-addresses.js` are on every page; the others serve the pages they are named after |
 | `hero/` | The Home animation, with its own copies of three.js and GSAP in `hero/lib/` |
@@ -61,6 +62,8 @@ If the address is ever empty, nothing is saved, and the Sample Vault request ope
 
 ## What the host must set
 
+On Vercel, `vercel.json` already sets everything in the two lists below, except the first row. Deploy this folder as it is: no framework, no build command. If the site is served from inside another project, that project must carry these settings; the forwarding pages work either way.
+
 The site must sit at the top of a domain, not in a subfolder.
 
 | Setting | Value |
@@ -68,7 +71,7 @@ The site must sit at the top of a domain, not in a subfolder.
 | Main address | `https://scan2plan.io`. Forward `http://` and `www.` to it permanently (301 or 308) |
 | Slash at the end | Keep it: `/faq/`, and forward `/faq` to `/faq/`. Every link, the sitemap and each page's own address use the slash. GitHub Pages does this by itself. On Vercel, set `trailingSlash` to `true` |
 | Unknown addresses | Serve `404.html` with status 404 |
-| Old addresses | Forward the 15 in the table below permanently (301 or 308). The forwarding pages do the job until then |
+| Old addresses | Forward the 22 in the table below permanently (301 or 308). The forwarding pages do the job until then |
 | Compression | Brotli or gzip for HTML, CSS, JavaScript, SVG and XML |
 | Storage time (`Cache-Control`) | HTML, CSS and JavaScript: `no-cache`. Pictures, films and fonts: 30 days or more |
 | Films | Type `video/mp4`, and answer requests for part of a file (`Range`). Safari needs both |
@@ -109,10 +112,17 @@ Once, with the domain: a CAA record that names who may issue certificates, and D
 | `/projects/why-scan2plan-is-faster` | `/article/why-faster/` |
 | `/projects` | `/work/` |
 | `/scan2plan-terms-conditions` | `/legal/terms/` |
+| `/discovery` | `/book/` |
+| `/start` | `/book/` |
+| `/contact-us` | `/book/` |
+| `/services` | `/work/capabilities/` |
+| `/standards` | `/assurance/` |
+| `/input-form` | an Airtable form; the address is in `vercel.json` |
+| `/feedback` | an Airtable form; the address is in `vercel.json` |
 
 **Never remove `/scan2plan-terms-conditions`.** It is the address printed in every Scan2Plan proposal, so it must always open the current terms, with and without the last slash.
 
-The list came from search results. Whoever runs the live site may have more.
+The first 15 came from search results. The last seven worked on the live site on January 1, 2027. `/discovery` is in emails to clients, so keep it. A change to an address must be made in both its folder and `vercel.json`.
 
 ## What the site reaches outside this folder
 

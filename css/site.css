@@ -1756,3 +1756,6 @@ body:has(#s-work.active) .navpad{display:none}
 #s-work .filmband{position:relative}
 #s-work .filmband .pause{right:var(--m);bottom:8px;border-color:#767676;background:#fff;color:#000}
 #s-work .filmband .pause:hover{border-color:#000}
+
+/* FAQ: the link at the end of four answers */
+#s-faq .ab .more{margin-top:12px} #s-faq .more a{color:#000;text-decoration:underline;text-underline-offset:4px} #s-faq .more a:hover{color:var(--blue)}

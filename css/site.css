@@ -1772,3 +1772,6 @@ body:has(#s-work.active) .navpad{display:none}
 /* two small blue spots, a shade off the brand blue so they read at 4.5 to 1: darker on grey, lighter on black */
 #s-case .lv{--blue:#235ef0}
 #s-work #idx a em{--blue:#356df8}
+
+/* About: these labels cross the blue windows of the drawing, where grey is too faint */
+#s-about .facts .k5{color:#000}

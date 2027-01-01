@@ -1,8 +1,8 @@
 // The downloads: where each file is, and where the email addresses go.
 
-// The address that saves each request (a Google Sheet script, a form service or the CRM).
-// While it is empty nothing is saved. This is the only place to set it.
-window.GATE_ENDPOINT = "";
+// The address that saves each request: a script that adds a row to Scan2Plan's private Google Sheet.
+// Anyone can read this address, so the script must only add rows. This is the only place to set it.
+window.GATE_ENDPOINT = "https://script.google.com/macros/s/AKfycbx7tXOUDqaVcMV3sSp_uw8VnMo7Ovu8gJPvpjgYxr5ILFm4Sa7oJNPePuam5LyIc-jBZQ/exec";
 
 window.GATE_URL = {
   "Client Guide": "https://drive.google.com/file/d/1Ueu-2bzmgpZJOi-vavlA-NVW_-leXC9N/view?usp=sharing",

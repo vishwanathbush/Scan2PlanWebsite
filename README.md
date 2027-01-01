@@ -50,13 +50,14 @@ If the host stores `css/site.css` or a script for a long time, returning visitor
 
 ## Before this replaces the live site
 
-**The forms save nothing yet.** Each download asks for an email address. Until the address of a saving service is set, that email address is lost, and the Sample Vault request opens the visitor's own mail program instead.
+The downloads and the Sample Vault save each request as a row in Scan2Plan's private Google Sheet, through the address set in `js/gate.js` (`window.GATE_ENDPOINT`). It is set only there.
 
 1. Find out where the live site's forms send their entries today, and get a copy of what they have collected.
-2. In `js/gate.js`, set `window.GATE_ENDPOINT` to the address of a service that saves them, such as a Google Sheet script. It is set only there.
-3. Send one test through a download and one through the Sample Vault, and check that both arrive.
+2. Once the site is on its host, send one test through a download and one through the Sample Vault, and check that both rows arrive.
 
-The service must accept a `POST` whose body is JSON text, `{"file": …, "email": …, "page": …}`, sent as `text/plain`. The page cannot read a reply, so it cannot tell a visitor that saving failed. The address is visible to anyone who reads the page, so it must only add entries and never show them.
+The page sends a `POST` whose body is JSON text, `{"file": …, "email": …, "page": …}`, as `text/plain`. It cannot read a reply, so it cannot tell a visitor that saving failed: look at the sheet now and then. The address is visible to anyone who reads the page, so the script must only add rows and never show them. If junk rows arrive, publish the script again under a new address and change it here.
+
+If the address is ever empty, nothing is saved, and the Sample Vault request opens the visitor's own mail program instead.
 
 ## What the host must set
 
@@ -85,7 +86,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 Content-Security-Policy: frame-ancestors 'self'
 ```
 
-Do not add `X-XSS-Protection`. A fuller `Content-Security-Policy` is possible. It must allow the site itself, inline styles, the inline `importmap`, `speculationrules` and `application/ld+json` blocks, the three frames below, and the address of the service that saves the forms. Try it in report-only mode first.
+Do not add `X-XSS-Protection`. A fuller `Content-Security-Policy` is possible. It must allow the site itself, inline styles, the inline `importmap`, `speculationrules` and `application/ld+json` blocks, the three frames below, and, for the forms, `script.google.com` and `script.googleusercontent.com`. Try it in report-only mode first.
 
 Once, with the domain: a CAA record that names who may issue certificates, and DNSSEC if the registrar offers it. After the move: send `sitemap.xml` to Google Search Console and Bing Webmaster Tools, and set up a monitor that reports when the site is down.
 

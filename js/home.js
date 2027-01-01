@@ -53,7 +53,8 @@ addEventListener('load', function () {
   home.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
 })();
 
-// The quotes change every 5 seconds, and wait while the pointer is over them. For a visitor who asks for less motion only the arrows change them.
+// The quotes change every 5 seconds, and wait while the pointer is over them. For a visitor who asks for less motion only the arrows change them,
+// and the same once the pause button is pressed.
 (function () {
   var box = document.getElementById('vouch');
   var quotes = box.querySelectorAll('.vs');
@@ -66,12 +67,13 @@ addEventListener('load', function () {
   }
   function stop() { clearInterval(timer); }
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function start() { stop(); if (!still) timer = setInterval(function () { go(1); }, 5000); }
+  function start() { stop(); if (!still && !document.documentElement.classList.contains('paused')) timer = setInterval(function () { go(1); }, 5000); }
   start();
   box.querySelector('.v-p').onclick = function () { go(-1); start(); };
   box.querySelector('.v-x').onclick = function () { go(1); start(); };
   box.addEventListener('mouseenter', stop);
   box.addEventListener('mouseleave', start);
+  addEventListener('motion', start);
   box.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') go(-1);
     if (e.key === 'ArrowRight') go(1);

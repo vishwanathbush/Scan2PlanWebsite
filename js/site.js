@@ -132,27 +132,45 @@ document.addEventListener('click', function (e) {
   drift();
 })();
 
-// A silent film is fetched and played only while it is on screen. It stays a still when the visitor asks for less motion. A phone gets the smaller copy.
+// A silent film is fetched and played only while it is on screen. It stays a still when the visitor asks for less motion.
+// A phone gets the smaller copy. One press on any pause button stops all movement on the page, the quotes on Home too;
+// the next press starts it again. Home's script listens for "motion".
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var small = matchMedia('(max-width:640px)').matches;
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('.pause');
+  var onScreen = new Set();
+  function play(film) {
+    if (root.classList.contains('paused')) return;
+    if (!film.src) film.src = small && film.dataset.phone || film.dataset.src;
+    var playing = film.play();
+    if (playing && playing.catch) playing.catch(function () {});
+  }
   function watch(selector, amount) {
-    var films = document.querySelectorAll(selector);
-    if (!films.length) return;
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var film = entry.target;
-        if (!entry.isIntersecting) {
-          if (film.src) film.pause();
-          return;
+        if (entry.isIntersecting) {
+          onScreen.add(film);
+          play(film);
+        } else {
+          onScreen.delete(film);
+          film.pause();
         }
-        if (!film.src) film.src = small && film.dataset.phone || film.dataset.src;
-        var playing = film.play();
-        if (playing && playing.catch) playing.catch(function () {});
       });
     }, { threshold: amount });
-    films.forEach(function (film) { observer.observe(film); });
+    document.querySelectorAll(selector).forEach(function (film) { observer.observe(film); });
   }
   watch('.splash-v, .card-v', .1);
   watch('.phv', .25);
+  buttons.forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      var paused = root.classList.toggle('paused');
+      buttons.forEach(function (b) { b.setAttribute('aria-label', paused ? 'Play movement' : 'Pause movement'); });
+      onScreen.forEach(function (film) { if (paused) film.pause(); else play(film); });
+      dispatchEvent(new Event('motion'));
+    });
+  });
 })();

@@ -980,7 +980,7 @@ footer.fk{position:relative} footer.fk>.p-scotch{position:absolute;left:var(--ml
   #s-home .vouch{z-index:0} #s-home footer.fk{margin-top:0!important}
   /* footer · the mark doubled, the tagline at body size: the back cover keeps the mark, the signature stays small */
   footer.fk .flogo img{height:144px!important;margin-left:-15px!important} footer.fk .fk-tag{font-size:18px!important}
-  @media (max-width:760px){#s-home .vouch{height:auto;min-height:0;padding:var(--sp-broad) 20px} #s-home .vouch>*{position:static} #s-home .v-marks{flex-wrap:wrap;height:auto;width:auto;justify-content:center;gap:16px 24px} #s-home .v-marks img{max-width:80px} #s-home .v-mid{width:auto;height:auto;padding:var(--sp-broad) 0} #s-home .v-p,#s-home .v-x{display:none} #s-home .v-base{width:auto;height:auto}}
+  @media (max-width:760px){#s-home .vouch{height:auto;min-height:0;padding:var(--sp-broad) 20px} #s-home .vouch>*{position:static} #s-home .v-marks{flex-wrap:wrap;height:auto;width:auto;justify-content:center;gap:16px 24px} #s-home .v-marks img{max-width:80px} #s-home .v-mid{width:auto;height:auto;padding:var(--sp-broad) 0} #s-home .v-base{width:auto;height:auto} #s-home .vouch{display:grid;grid-template-columns:auto auto auto 1fr;align-items:center} #s-home .v-marks,#s-home .v-mid{grid-column:1/-1} #s-home .v-p,#s-home .vouch .pause,#s-home .v-x,#s-home .v-base{grid-row:3} #s-home .v-base{grid-column:4} #s-home .v-p~button{margin-left:-1px}}
 
 /* As-Built Assurance */
 #s-stdhub .hero-in .hl{font-weight:700!important;font-size:clamp(40px,4.4vw,80px)!important;line-height:1.04!important;letter-spacing:-.02em}
@@ -1744,3 +1744,15 @@ body:has(#s-work.active) .navpad{display:none}
 #s-case :is(.sc,.qu) :is(.k,.row.th span){color:var(--grey-on-stone)}
 #s-case .cv .pick button:not([aria-pressed="true"]) span{color:var(--grey-on-white)}
 #s-about :is(.nm .k5,.tmb>.k5),#s-work .blk .bh .k{color:#888}
+
+/* the pause button for films and quotes, in the style of the quote arrows; the icon is drawn with borders */
+.pause:not([hidden]){display:grid}
+.pause{place-items:center;position:absolute;right:34px;bottom:34px;z-index:3;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.5);color:#fff;cursor:pointer}
+.pause:hover{border-color:#fff}
+.pause::before{content:'';box-sizing:border-box;width:10px;height:12px;border:solid currentColor;border-width:0 3px}
+.paused .pause::before{width:0;height:0;margin-left:3px;border-color:transparent transparent transparent currentColor;border-width:7px 0 7px 11px}
+#s-home .vouch .pause{left:var(--gml);right:auto;top:calc(var(--top) + var(--r) * 3.5 - 20px);bottom:auto;border-color:#444;background:none}
+#s-home .vouch .pause:hover{border-color:#fff}
+#s-work .filmband{position:relative}
+#s-work .filmband .pause{right:var(--m);bottom:8px;border-color:#767676;background:#fff;color:#000}
+#s-work .filmband .pause:hover{border-color:#000}

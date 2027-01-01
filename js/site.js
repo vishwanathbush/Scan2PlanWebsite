@@ -186,3 +186,18 @@ document.addEventListener('click', function (e) {
     });
   });
 })();
+
+// After an unknown address, one line under the menu says why this page opened. It scrolls away with the page.
+(function () {
+  if (document.documentElement.hasAttribute('data-not-found')) return;
+  try {
+    if (!sessionStorage.getItem('missing')) return;
+    sessionStorage.removeItem('missing');
+  } catch (e) { return; }
+  var line = document.createElement('p');
+  line.className = 'missing';
+  line.setAttribute('role', 'status');
+  document.getElementById('topnav').after(line);
+  // Filled a moment later, so that a screen reader says it.
+  setTimeout(function () { line.textContent = 'Page not found. This is the nearest one.'; }, 100);
+})();

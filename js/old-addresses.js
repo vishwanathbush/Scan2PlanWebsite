@@ -31,6 +31,8 @@
 
   if (document.documentElement.hasAttribute('data-not-found')) {
     var path = trim(location.pathname);
+    // A page that moved opens quietly. For an unknown one, site.js says so on the page that opens instead.
+    if (!MOVED[path]) try { sessionStorage.setItem('missing', '1'); } catch (e) {}
     location.replace(address(MOVED[path] || PARENT[path.split('/')[0]] || ''));
   }
 })();

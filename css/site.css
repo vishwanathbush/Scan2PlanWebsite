@@ -1780,3 +1780,6 @@ body:has(#s-work.active) .navpad{display:none}
 .crumb a{text-decoration:underline;text-underline-offset:4px} .crumb a:hover{color:var(--blue)}
 #s-case .hd nav.crumb{all:unset;display:block;margin:-40px 0 16px;font:700 11px/24px "Roboto Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#bbb}
 #s-case .hd .crumb a{display:inline-block} #s-case .hd .crumb a:hover{color:#fff}
+
+/* the line shown after an unknown address */
+.missing{position:absolute;left:0;right:0;top:104px;z-index:20;margin:0;padding:10px 20px;background:#000;color:#fff;border-bottom:1px solid #444;font:300 15px/1.4 Roboto,sans-serif;text-align:center} .missing:empty{display:none}

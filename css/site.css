@@ -1775,3 +1775,8 @@ body:has(#s-work.active) .navpad{display:none}
 
 /* About: these labels cross the blue windows of the drawing, where grey is too faint */
 #s-about .facts .k5{color:#000}
+
+/* the way back: the small line over the title links to the list the page belongs to */
+.crumb a{text-decoration:underline;text-underline-offset:4px} .crumb a:hover{color:var(--blue)}
+#s-case .hd nav.crumb{all:unset;display:block;margin:-40px 0 16px;font:700 11px/24px "Roboto Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#bbb}
+#s-case .hd .crumb a{display:inline-block} #s-case .hd .crumb a:hover{color:#fff}

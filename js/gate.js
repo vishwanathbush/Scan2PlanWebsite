@@ -42,35 +42,37 @@ function gateCapture(file, email) {
 }
 
 // The pop-up on Assurance and the spec pages.
-function gateClose() { document.getElementById('gate').classList.remove('on'); }
-
-function gateSend(e) {
-  e.preventDefault();
-  var email = document.getElementById('gate-e').value;
-  var file = window.GATE_NAME || '';
-  var url = window.GATE_URL[file];
+(function () {
+  var gate = document.getElementById('gate');
+  if (!gate) return;
+  var title = document.getElementById('gate-t');
   var note = document.getElementById('gate-p');
-  gateCapture(file, email);
-  if (url) {
-    window.open(url, '_blank', 'noopener');
-    note.textContent = 'Opening ' + file + ' in a new tab.';
-    setTimeout(gateClose, 1500);
-  } else {
-    note.textContent = 'Noted. We will send ' + file + ' to ' + email + '.';
-  }
-  return false;
-}
+  var closing = null;
 
-if (document.getElementById('gate')) document.addEventListener('click', function (e) {
-  var link = e.target.closest('[data-gate]');
-  if (!link) return;
-  e.preventDefault();
-  var file = link.getAttribute('data-gate');
-  window.GATE_NAME = file;
-  document.getElementById('gate-t').textContent = file;
-  document.getElementById('gate-p').textContent = window.GATE_URL[file]
-    ? 'Tell us where to send it.'
-    : 'Not on the site yet. Tell us where to send it.';
-  document.getElementById('gate').classList.add('on');
-  setTimeout(function () { document.getElementById('gate-e').focus(); }, 50);
-});
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('[data-gate]');
+    if (!link) return;
+    e.preventDefault();
+    clearTimeout(closing);
+    title.textContent = link.getAttribute('data-gate');
+    note.textContent = window.GATE_URL[title.textContent]
+      ? 'Tell us where to send it.'
+      : 'Not on the site yet. Tell us where to send it.';
+    gate.showModal();
+  });
+  gate.querySelector('.x').addEventListener('click', function () { gate.close(); });
+  gate.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var file = title.textContent;
+    var email = document.getElementById('gate-e').value;
+    var url = window.GATE_URL[file];
+    gateCapture(file, email);
+    if (url) {
+      window.open(url, '_blank', 'noopener');
+      note.textContent = 'Opening ' + file + ' in a new tab.';
+      closing = setTimeout(function () { gate.close(); }, 1500);
+    } else {
+      note.textContent = 'Noted. We will send ' + file + ' to ' + email + '.';
+    }
+  });
+})();

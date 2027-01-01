@@ -20,9 +20,9 @@ document.querySelectorAll('[data-compare]').forEach(function (compare) {
   function set(level) {
     var chosen = compare.querySelector('.pick button[data-l="' + level + '"]');
     if (!chosen) return;
-    buttons.forEach(function (b) { b.classList.toggle('on', b === chosen); });
+    buttons.forEach(function (b) { b.classList.toggle('on', b === chosen); b.setAttribute('aria-pressed', b === chosen); });
     compare.querySelectorAll('.cvi').forEach(function (i) { i.classList.toggle('on', i.dataset.l === level); });
-    labels.forEach(function (l) { l.classList.toggle('on', l.dataset.l === level); });
+    labels.forEach(function (l) { l.classList.toggle('on', l.dataset.l === level); l.setAttribute('aria-pressed', l.dataset.l === level); });
     compare.querySelector('#cv-p').textContent = chosen.dataset.p;
     compare.querySelector('#cv-t').textContent = chosen.dataset.t;
   }

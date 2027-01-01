@@ -18,7 +18,6 @@
     lines.innerHTML = text ? text.innerHTML : '';
     bar.querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-current', k === at); });
   }
-  function shut() { box.classList.remove('on'); }
 
   document.addEventListener('click', function (e) {
     var view = e.target.closest('.cv-i');
@@ -27,7 +26,7 @@
       bar.innerHTML = set.map(function (v) {
         return '<button type="button">' + v.querySelector('.ptag').textContent.split(' · ')[0] + '</button>';
       }).join('');
-      box.classList.add('on');
+      box.showModal();
       show(set.indexOf(view));
       return;
     }
@@ -37,11 +36,9 @@
     if (level) show([].indexOf.call(bar.children, level));
     else if (e.target.closest('.cv-p')) show(at - 1);
     else if (e.target.closest('.cv-n') || e.target === picture) show(at + 1);
-    else shut();
+    else box.close();
   });
-  document.addEventListener('keydown', function (e) {
-    if (!box.classList.contains('on')) return;
-    if (e.key === 'Escape') shut();
+  box.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') show(at + 1);
     if (e.key === 'ArrowLeft') show(at - 1);
   });

@@ -18,7 +18,7 @@
   var levels = work.querySelectorAll('.pick button');
   levels.forEach(function (b) {
     b.addEventListener('click', function () {
-      levels.forEach(function (x) { x.classList.toggle('on', x === b); });
+      levels.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
       ['axon', 'section', 'plan'].forEach(function (view) {
         var picture = document.getElementById('lv-' + view);
         picture.src = '/img/cap/lod' + b.dataset.l + '-' + view + '.jpg';
@@ -58,7 +58,7 @@
   var vault = document.getElementById('vgate');
   if (vault) {
     work.querySelectorAll('[data-vgate]').forEach(function (b) {
-      b.addEventListener('click', function (e) { e.preventDefault(); vault.showModal(); });
+      b.addEventListener('click', function (e) { e.preventDefault(); vault.returnValue = ''; vault.showModal(); });
     });
     vault.addEventListener('close', function () {
       if (vault.returnValue !== 'ok') return;

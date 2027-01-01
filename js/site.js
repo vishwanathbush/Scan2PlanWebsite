@@ -4,38 +4,76 @@
 (function () {
   var nav = document.getElementById('topnav');
   var button = nav.querySelector('.menu');
-  function phone() { return getComputedStyle(button).display !== 'none'; }
+  var groups = nav.querySelectorAll('.grp');
+  var phone = matchMedia('(max-width:640px)');
 
-  button.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
+  function toggle(open) {
+    nav.classList.toggle('open', open);
     button.setAttribute('aria-expanded', open);
     button.textContent = open ? 'Close' : 'Menu';
-  });
+  }
+
+  // On a phone a group name opens and closes its group, and says which. On a computer it is a plain link.
+  function label() {
+    groups.forEach(function (group) {
+      var name = group.querySelector('a');
+      if (phone.matches) name.setAttribute('aria-expanded', group.classList.contains('open'));
+      else name.removeAttribute('aria-expanded');
+    });
+  }
+  label();
+  phone.addEventListener('change', label);
+
+  button.addEventListener('click', function () { toggle(!nav.classList.contains('open')); });
 
   nav.addEventListener('click', function (e) {
     var link = e.target.closest('.grp a');
     if (!link) return;
     var group = link.closest('.grp');
-    if (phone() && link.parentNode === group) {
+    if (phone.matches && link.parentNode === group) {
       e.preventDefault();
-      link.setAttribute('aria-expanded', group.classList.toggle('open'));
+      group.classList.toggle('open');
+      label();
       return;
     }
     group.classList.add('off');
     link.blur();
-    group.addEventListener('mouseleave', function () { group.classList.remove('off'); }, { once: true });
+  });
+
+  // Escape closes the phone menu or the drop-down that is open.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    if (nav.classList.contains('open')) {
+      toggle(false);
+      button.focus();
+      return;
+    }
+    groups.forEach(function (group) {
+      if (group.contains(document.activeElement)) group.querySelector('a').focus();
+      if (group.matches(':hover, :focus-within')) group.classList.add('off');
+    });
+  });
+
+  // A drop-down closed by a click or by Escape can open again once the pointer or the keyboard has left it.
+  // The keyboard holds a drop-down open while it moves through its links.
+  groups.forEach(function (group) {
+    group.addEventListener('focusin', function (e) {
+      if (e.target.matches(':focus-visible')) group.classList.add('key');
+    });
+    group.addEventListener('mouseleave', function () { group.classList.remove('off'); });
+    group.addEventListener('focusout', function (e) {
+      if (group.contains(e.relatedTarget)) return;
+      group.classList.remove('key');
+      if (!group.matches(':hover')) group.classList.remove('off');
+    });
   });
 
   // The back button can restore a page exactly as it was left: close the menu again.
   addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
-    nav.classList.remove('open');
-    button.setAttribute('aria-expanded', false);
-    button.textContent = 'Menu';
-    nav.querySelectorAll('.grp').forEach(function (group) {
-      group.classList.remove('open', 'off');
-      if (phone()) group.querySelector('a').setAttribute('aria-expanded', false);
-    });
+    toggle(false);
+    groups.forEach(function (group) { group.classList.remove('open', 'off', 'key'); });
+    label();
   });
 })();
 

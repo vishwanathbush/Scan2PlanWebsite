@@ -1768,3 +1768,7 @@ body:has(#s-work.active) .navpad{display:none}
 #s-stdhub .trow__p .cv[hidden]{display:none}
 #s-stdhub .spec-panel .trow__p:is([data-shown="1"],[data-shown="2"]){grid-template-columns:repeat(2,1fr)}
 @media(max-width:760px){#s-stdhub .spec-panel .trow__p[data-shown="1"]{grid-template-columns:1fr}}
+
+/* two small blue spots, a shade off the brand blue so they read at 4.5 to 1: darker on grey, lighter on black */
+#s-case .lv{--blue:#235ef0}
+#s-work #idx a em{--blue:#356df8}
